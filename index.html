@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-Qxkv1DFCQAQAnEhyWxQFbcK+4ccX5Cmq+otDetf85Lk='; font-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-XPyzT+JkNraCJ/z9E+0mFcoGrtZ29B3GPU1TW1AVN4w='; font-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="icon" href="data:,">
 <title>简历工坊 · 在线简历编辑器</title>
@@ -12595,6 +12595,405 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   }
 
+  // client/ui/controls.css
+  var controls_default = `:root,
+:host {
+  --ui-border: var(--line, #d6dfed);
+  --ui-surface: var(--paper, #fff);
+  --ui-ink: var(--ink, #192841);
+  --ui-primary: #285ac8;
+  --ui-ring: #4e83ee;
+  --ui-radius: 9px;
+  --ui-hit: 36px;
+}
+:host([data-theme='dark']) {
+  --ui-primary: #376edb;
+  --ui-ring: #a3c4ff;
+}
+:is(#modal, [id], body, :host) [data-slot='button'][data-variant='primary'] {
+  color: white;
+  background: var(--ui-primary);
+  border: 1px solid transparent;
+}
+:is(#modal, [id], body, :host)
+  [data-slot='button']:where([data-variant='primary'], [data-variant='outline']),
+:is(#modal, [id], body, :host) [data-slot='input'],
+:is(#modal, [id], body, :host) [data-slot='select'],
+.tm-combobox {
+  min-height: var(--ui-hit);
+  border-radius: var(--ui-radius);
+  font-size: 13px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+:is(#modal, [id], body, :host)
+  :is([data-slot='input'], [data-slot='select'], [data-variant='outline'], .tm-combobox) {
+  background-color: var(--ui-surface);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border);
+  padding: 6px 10px;
+  min-width: 0;
+}
+:is(#modal, [id], body, :host) [data-slot='select'] {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%237486a3' stroke-width='1.6' stroke-linecap='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 9px center;
+  background-size: 14px;
+  background-repeat: no-repeat;
+}
+:is(#modal, [id], body, :host) [data-slot='button'][data-variant='primary']:enabled:hover {
+  filter: brightness(0.94);
+}
+:is(#modal, [id], body, :host) :is([data-slot], .tm-combobox):focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 2px;
+}
+:is(#modal, [id], body, :host) [data-slot='button']:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tm-combobox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(240px, 100%);
+  cursor: pointer;
+}
+.tm-combobox span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tm-combobox svg {
+  flex: none;
+  margin-left: auto;
+}
+#tm-ui-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: #152339;
+  color: white;
+  font: 500 12px/1.5 system-ui;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: 0 3px 12px #12234828;
+  padding: 6px 10px;
+  max-width: min(270px, 90vw);
+  overflow-wrap: anywhere;
+}
+:is(#toast, #feedback)[data-slot='toast'].show {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+  position: fixed;
+  inset: auto auto max(26px, env(safe-area-inset-bottom)) 50%;
+  transform: translateX(-50%);
+  max-width: min(94vw, 520px);
+  width: max-content;
+  background: #192840;
+  color: white;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  font: 500 13px/1.55 system-ui;
+  padding: 11px 16px;
+  box-shadow: 0 6px 24px #1223442b;
+  z-index: 999;
+}
+:is(#toast, #feedback)[data-slot='toast'] button {
+  color: white;
+  background: #ffffff22;
+  min-height: 32px;
+  flex: none;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 7px;
+}
+[data-save-state]:is(
+    [data-save-state='saving'],
+    [data-save-state='dirty'],
+    [data-save-state='saved'],
+    [data-save-state='error']
+  )::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cc851b;
+  margin-right: 6px;
+}
+[data-save-state='saved']::before {
+  background: #22a175 !important;
+}
+[data-save-state='error']::before {
+  background: #e15b67 !important;
+}
+.tm-skeleton {
+  display: grid;
+  gap: 14px;
+  min-height: 120px;
+  padding: 20px;
+}
+.tm-skeleton i {
+  height: 13px;
+  border-radius: 6px;
+  background: var(--ui-border);
+  width: 82%;
+  animation: tm-pulse 1.25s ease-in-out infinite alternate;
+}
+.tm-skeleton i:first-child {
+  width: 45%;
+  height: 18px;
+}
+.tm-skeleton i:last-child {
+  width: 65%;
+}
+@keyframes tm-pulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-skeleton i {
+    animation: none;
+  }
+}
+:is(#modal, dialog)[data-slot='dialog']::backdrop {
+  background: rgb(12 25 46/0.38);
+  backdrop-filter: blur(3px);
+}
+:is(#modal, dialog)[data-slot='dialog'] {
+  border-radius: 16px;
+}
+@media (pointer: coarse) {
+  :root,
+  :host {
+    --ui-hit: 42px;
+  }
+}
+@media (max-width: 720px), (pointer: coarse) and (orientation: portrait) and (max-width: 900px) {
+  :is(#modal, dialog)[data-slot='dialog'][open] {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0 auto;
+    max-width: 100%;
+    width: 100% !important;
+    max-height: calc(100dvh - env(safe-area-inset-top) - 12px);
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior: contain;
+  }
+  :is(#modal, dialog)[data-slot='dialog'] :is(.dt, .dhead, .df, .dfoot) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  :is(#modal, dialog)[data-slot='dialog'] :is(.db, .dbody) {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  :is(#toast, #feedback)[data-slot='toast'].show {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 721px) and (max-width: 1120px) and (orientation: landscape),
+  (min-width: 901px) and (pointer: coarse) {
+  :is(#modal, dialog)[data-slot='dialog'][open]:not(.w-diagram-modal):not(:has(.diagram-layout)) {
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(600px, 83vw) !important;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 16px 0 0 16px;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) 0;
+    overscroll-behavior: contain;
+  }
+}
+
+.ui-sheet-handle {
+  display: none;
+}
+@media (max-width: 720px), (pointer: coarse) and (orientation: portrait) and (max-width: 900px) {
+  .ui-sheet-handle {
+    display: grid;
+    place-items: center;
+    min-height: 19px;
+    touch-action: none;
+    cursor: grab;
+    flex: none;
+  }
+  .ui-sheet-handle::before {
+    content: '';
+    width: 36px;
+    height: 4px;
+    background: var(--ui-border);
+    border-radius: 99px;
+  }
+  :is(#modal, dialog)[data-slot='dialog']
+    :is(input:not([type='checkbox'], [type='radio']), textarea, select) {
+    font-size: 16px;
+  }
+}
+[data-slot='select'][hidden] {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  dialog.tm-cmdk[data-combo][open] {
+    inset: auto 0 0;
+    margin: 0;
+    width: 100vw;
+    max-width: 100%;
+    max-height: 80dvh;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  dialog[data-combo] [data-slot='command-item'] {
+    min-height: 44px;
+  }
+}
+`;
+
+  // client/ui/controls.js
+  var Button = (content, attrs = "", variant = "neutral") => `<button type="button" data-slot="button" data-variant="${variant}" ${attrs}>${content}</button>`;
+  function Dialog(el, presentation = "auto") {
+    el.dataset.slot = "dialog";
+    el.dataset.presentation = presentation;
+    if (!el.querySelector(":scope > .ui-sheet-handle")) {
+      const handle = document.createElement("div");
+      handle.className = "ui-sheet-handle";
+      handle.setAttribute("aria-hidden", "true");
+      let start;
+      handle.onpointerdown = (e) => {
+        if (e.button !== 0) return;
+        start = e.clientY;
+        handle.setPointerCapture(e.pointerId);
+      };
+      handle.onpointermove = (e) => {
+        if (!handle.hasPointerCapture(e.pointerId)) return;
+        el.style.translate = "0 " + Math.max(0, e.clientY - start) + "px";
+      };
+      handle.onpointerup = (e) => {
+        if (!handle.hasPointerCapture(e.pointerId)) return;
+        el.style.translate = "";
+        if (e.clientY - start >= 70 && el.dispatchEvent(new Event("cancel", { cancelable: true })))
+          el.close();
+      };
+      handle.onlostpointercapture = () => {
+        el.style.translate = "";
+      };
+      el.prepend(handle);
+    }
+    if (!el.open) el.showModal();
+  }
+  function notifications(host) {
+    let timer;
+    const home = host.parentNode;
+    host.dataset.slot = "toast";
+    function close() {
+      clearTimeout(timer);
+      host.classList.remove("show");
+      host.replaceChildren();
+      if (host.parentNode !== home && home.isConnected) home.append(host);
+    }
+    function toast2(text, action2) {
+      close();
+      const modal2 = home.getRootNode().querySelector("dialog.mm-focus[open],dialog[data-slot=dialog][open]");
+      if (modal2) (modal2.querySelector("dialog.mm-focus[open]") || modal2).append(host);
+      const label2 = document.createElement("span");
+      label2.textContent = text;
+      host.append(label2);
+      if (action2?.run) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = action2.label;
+        button.onclick = async (e) => {
+          e.stopPropagation();
+          close();
+          try {
+            await action2.run();
+          } catch (err) {
+            toast2(err.message);
+          }
+        };
+        host.append(button);
+      }
+      host.classList.add("show");
+      function timeout() {
+        if (host.matches(":focus-within,:hover")) timer = setTimeout(timeout, 1e3);
+        else close();
+      }
+      timer = setTimeout(timeout, action2?.run ? 9e3 : 3500);
+    }
+    toast2.close = close;
+    return toast2;
+  }
+  function installUI(root) {
+    const style = document.createElement("style");
+    style.textContent = controls_default;
+    (root.head || root).append(style);
+    const events = new AbortController();
+    const on = (node, event, fn, extra2 = {}) => node.addEventListener(event, fn, { signal: events.signal, ...extra2 });
+    let tip2, anchor, timer;
+    function hide() {
+      clearTimeout(timer);
+      if (tip2) {
+        if (anchor.getAttribute("aria-describedby") === tip2.id) anchor.removeAttribute("aria-describedby");
+        tip2.remove();
+      }
+      tip2 = anchor = null;
+    }
+    function show(event) {
+      const button = event.target.closest?.("[data-tip]");
+      if (!button || button === anchor || button.disabled || event.pointerType === "touch") return;
+      hide();
+      anchor = button;
+      timer = setTimeout(
+        () => {
+          if (!button.isConnected || !button.matches(":hover,:focus-visible")) return;
+          tip2 = document.createElement("div");
+          tip2.id = "tm-ui-tip";
+          tip2.setAttribute("role", "tooltip");
+          tip2.textContent = button.dataset.tip;
+          if (!button.hasAttribute("aria-describedby")) button.setAttribute("aria-describedby", tip2.id);
+          if (tip2.showPopover) tip2.popover = "manual";
+          (button.closest("dialog[open]") || root.body || root).append(tip2);
+          tip2.showPopover?.();
+          const r = button.getBoundingClientRect();
+          tip2.style.left = Math.max(
+            6,
+            Math.min(innerWidth - tip2.offsetWidth - 6, r.left + (r.width - tip2.offsetWidth) / 2)
+          ) + "px";
+          tip2.style.top = (r.top > tip2.offsetHeight + 12 ? r.top - tip2.offsetHeight - 7 : r.bottom + 7) + "px";
+        },
+        event.type === "focusin" ? 80 : 420
+      );
+    }
+    on(root, "pointerover", show);
+    on(root, "focusin", show);
+    on(root, "pointerout", (e) => {
+      if (anchor && !anchor.contains(e.relatedTarget)) hide();
+    });
+    for (const event of ["focusout", "pointerdown", "keydown", "scroll"])
+      on(root, event, hide, { capture: true });
+    on(window, "resize", hide);
+    return () => {
+      events.abort();
+      hide();
+      style.remove();
+    };
+  }
+
   // client/src/editor.js
   var { readYaml: readYaml2, yamlOf: yamlOf2 } = createYamlCodec();
   var docLayout = createLayout(width);
@@ -13245,7 +13644,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     ).join("");
     dialog(
       tr("岗位模板与填写指南"),
-      '<div class="role-filters"><select id="roleFamily" aria-label="' + allLabel + '"><option value="">' + allLabel + "</option>" + familyOptions + '</select><input type="search" id="roleSearch" aria-label="' + searchLabel + '" placeholder="' + searchLabel + '">' + scenarioSelect("roleScenario", doc.scenario) + '</div><div class="role-grid"><div class="role-menu">' + options + '</div><div class="role-detail" id="roleDetail"></div></div>',
+      '<div class="role-filters"><select data-slot="select" id="roleFamily" aria-label="' + allLabel + '"><option value="">' + allLabel + "</option>" + familyOptions + '</select><input data-slot="input" type="search" id="roleSearch" aria-label="' + searchLabel + '" placeholder="' + searchLabel + '">' + scenarioSelect("roleScenario", doc.scenario) + '</div><div class="role-grid"><div class="role-menu">' + options + '</div><div class="role-detail" id="roleDetail"></div></div>',
       btn("roleDownload", tr("下载模板"), "FileDown", "btn sm") + btn("roleSample", tr("用示例新建"), "", "btn sm") + btn("roleUse", tr("用空白模板新建"), "Plus", "primary sm"),
       885
     );
@@ -14170,8 +14569,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   var copy = (o) => JSON.parse(JSON.stringify(o));
   var drawing = (k) => '<g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons_default[k] + "</g>";
   var icon = (k, size = 17, cls = "") => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${drawing(k)}</svg>`;
-  var btn = (act, text = "", ic = "", cls = "btn", attrs = "", size = 17) => `<button data-act="${act}" class="${cls}" ${attrs}>${ic ? icon(ic, size) : ""}${text}</button>`;
-  var ib = (act, ic, label2, attrs = "", size = 17, cls = "") => btn(act, "", ic, "iconbtn " + cls, `title="${esc(label2)}" aria-label="${esc(label2)}" ${attrs}`, size);
+  var btn = (act, text = "", ic = "", cls = "btn", attrs = "", size = 17) => Button(
+    (ic ? icon(ic, size) : "") + text,
+    `data-act="${act}" class="${cls}" ${attrs}`,
+    cls.includes("primary") ? "primary" : "neutral"
+  );
+  var ib = (act, ic, label2, attrs = "", size = 17, cls = "") => btn(
+    act,
+    "",
+    ic,
+    "iconbtn " + cls,
+    `data-tip="${esc(label2)}" aria-label="${esc(label2)}" ${attrs}`,
+    size
+  );
   var rowBtn = (a, t, i, cls = "", attr = "") => btn(a, t, i, "popover-row " + cls, attr);
   var nextI = () => icon("ArrowRight", 16);
   var doc = copy(sample);
@@ -14181,7 +14591,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   var pageSet = [];
   var closed = /* @__PURE__ */ new Set();
   var extra = false;
-  var timer;
   var op = "";
   var lastEdit = "";
   var editTime = 0;
@@ -14194,12 +14603,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   function track() {
     return localizedTrack(doc.track);
   }
-  var toast = (msg) => {
-    clearTimeout(timer);
-    $("toast").textContent = msg;
-    $("toast").classList.add("show");
-    timer = setTimeout(() => $("toast").classList.remove("show"), 2800);
-  };
+  installUI(document);
+  var toast = notifications($("toast"));
   function snapshot(path = "") {
     const now = Date.now();
     if (!path || path !== lastEdit || now - editTime > 950) {
@@ -14654,7 +15059,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     closeBubble();
     modal.style.width = width2 + "px";
     modal.innerHTML = `<div class="dhead"><b id="dialogTitle">${esc(title)}</b>${ib("close", "X", tr("关闭"))}</div><div class="dbody">${html}</div>${footer ? '<div class="dfoot">' + footer + "</div>" : ""}`;
-    if (!modal.open) modal.showModal();
+    Dialog(modal);
     modal.scrollTop = 0;
   }
   var onConfirm = null;
@@ -15257,6 +15662,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
           () => {
             closed.clear();
             update(() => current.splice(i, 1));
+            const deletion = history.at(-1);
+            toast(isEN() ? "Experience deleted" : "已删除经历", {
+              label: tr("撤销"),
+              run: () => {
+                if (deletion && history.at(-1) === deletion) historyMove();
+                else
+                  toast(
+                    isEN() ? "Use Undo to step back through later edits." : "请使用撤销逐步回退后续修改。"
+                  );
+              }
+            });
           },
           true
         );
