@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-XPyzT+JkNraCJ/z9E+0mFcoGrtZ29B3GPU1TW1AVN4w='; font-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-rm6jvBtAymUATOUJIDsQUtH9EspdjybHgwRx1h6YA+0='; font-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="icon" href="data:,">
 <title>简历工坊 · 在线简历编辑器</title>
@@ -116,7 +116,8 @@
   --blue: #245ff2;
   --text: #172036;
   --ink: #3e4960;
-  --muted: #798499;
+  --muted: #53657e;
+  --placeholder: #60718b;
   --stroke: #e5e9f1;
   --soft: #eef4ff;
   --rail: clamp(184px, 14.3vw, 222px);
@@ -222,7 +223,8 @@ select:focus {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #9da7b9;
+  color: var(--placeholder);
+  opacity: 1;
 }
 select {
   appearance: none;
@@ -416,7 +418,7 @@ svg {
 }
 .track-title,
 .subhead {
-  color: #818ba0;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 500;
   margin: 0 7px 12px;
@@ -620,7 +622,7 @@ h2 {
 }
 .fieldtitle small,
 .small {
-  color: #8994a7;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 400;
 }
@@ -667,7 +669,7 @@ h2 {
   position: relative;
   align-self: end;
   margin-bottom: 1px;
-  color: #8b99b1;
+  color: #53657e;
   background: #f7f9fd;
   border: 1px dashed #c5cfe1;
   border-radius: 10px;
@@ -12690,7 +12692,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   display: flex;
   align-items: center;
   gap: 16px;
-  pointer-events: auto;
+  /* Status messages can overlap controls, especially over a mobile canvas. */
+  pointer-events: none;
   position: fixed;
   inset: auto auto max(26px, env(safe-area-inset-bottom)) 50%;
   transform: translateX(-50%);
@@ -12706,6 +12709,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   z-index: 999;
 }
 :is(#toast, #feedback)[data-slot='toast'] button {
+  pointer-events: auto;
   color: white;
   background: #ffffff22;
   min-height: 32px;
