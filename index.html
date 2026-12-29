@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-rm6jvBtAymUATOUJIDsQUtH9EspdjybHgwRx1h6YA+0='; font-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-kQo45Jhgzsq6fI7ezK92DZacPLMhHtfsM8G+JcZtFXk='; font-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="icon" href="data:,">
 <title>简历工坊 · 在线简历编辑器</title>
@@ -3562,9 +3562,9 @@ dialog .region-picker select {
  <defs><linearGradient id="paper" x1="2" y1="0" x2="36" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#518aff"/><stop offset=".68" stop-color="#245cf5"/><stop offset="1" stop-color="#1245da"/></linearGradient></defs>
  <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#paper)"/><path d="M11.8 7.5h14.8l-3.2 4.7H9z" fill="white"/><path d="M9 14.8h13.3l-3.1 4.7H9zM9 22.1h8.6l-3.2 4.7H9z" fill="white"/><path d="M25.8 14.9v11.9H18z" fill="#9fcaff"/></svg><b>简历工坊</b></div>
  <span class="sep brandsep"></span>
- <button class="filename" data-act="rename"><span id="filename"></span><i data-icon="Pencil"></i></button>
+ <button data-slot="button" data-variant="neutral" class="filename" data-act="rename"><span id="filename"></span><i data-icon="Pencil"></i></button>
  <div id="regionControls"></div>
- <button id="status" hidden></button>
+ <button data-slot="button" data-variant="neutral" id="status" hidden></button>
  <div class="grow"></div>
  <div id="modes"></div><div class="grow modegrow"></div><div id="actions"></div>
 </header>
@@ -3581,7 +3581,7 @@ dialog .region-picker select {
  </section>
 </div>
 <div id="loading">简历工坊 · Resume Studio</div>
-<button id="syncError" data-act="resolve" hidden>未能保存 · 点击处理</button>
+<button data-slot="button" data-variant="neutral" id="syncError" data-act="resolve" hidden>未能保存 · 点击处理</button>
 <div id="shade" data-act="closeNav"></div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div id="bubble" hidden></div>
@@ -12619,8 +12619,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 }
 :is(#modal, [id], body, :host)
   [data-slot='button']:where([data-variant='primary'], [data-variant='outline']),
-:is(#modal, [id], body, :host) [data-slot='input'],
-:is(#modal, [id], body, :host) [data-slot='select'],
+:is(#modal, [id], body, :host)
+  [data-slot='input']:not([data-variant='bare']):not([data-variant='compact']),
+:is(#modal, [id], body, :host)
+  [data-slot='select']:not([data-variant='bare']):not([data-variant='compact']),
 .tm-combobox {
   min-height: var(--ui-hit);
   border-radius: var(--ui-radius);
@@ -12629,14 +12631,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   max-width: 100%;
 }
 :is(#modal, [id], body, :host)
-  :is([data-slot='input'], [data-slot='select'], [data-variant='outline'], .tm-combobox) {
+  :is(
+    [data-slot='input']:not([data-variant='bare']):not([data-variant='compact']),
+    [data-slot='select']:not([data-variant='bare']):not([data-variant='compact']),
+    [data-variant='outline'],
+    .tm-combobox
+  ) {
   background-color: var(--ui-surface);
   color: var(--ui-ink);
   border: 1px solid var(--ui-border);
   padding: 6px 10px;
   min-width: 0;
 }
-:is(#modal, [id], body, :host) [data-slot='select'] {
+:is(#modal, [id], body, :host)
+  :is([data-slot='input'][data-variant='compact'], [data-slot='select'][data-variant='compact']) {
+  min-height: 30px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  box-sizing: border-box;
+  max-width: 100%;
+  background-color: var(--ui-surface);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border);
+  padding: 4px 8px;
+  min-width: 0;
+}
+:is(#modal, [id], body, :host) [data-slot='select']:not([data-variant='bare']) {
   appearance: none;
   cursor: pointer;
   padding-right: 28px;
@@ -12647,6 +12667,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 }
 :is(#modal, [id], body, :host) [data-slot='button'][data-variant='primary']:enabled:hover {
   filter: brightness(0.94);
+}
+:is(#modal, [id], body, :host) [data-slot='button'][data-variant='outline']:enabled:hover {
+  border-color: var(--ui-ring);
 }
 :is(#modal, [id], body, :host) :is([data-slot], .tm-combobox):focus-visible {
   outline: 2px solid var(--ui-ring);
@@ -12786,7 +12809,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   }
 }
 @media (max-width: 720px), (pointer: coarse) and (orientation: portrait) and (max-width: 900px) {
-  :is(#modal, dialog)[data-slot='dialog'][open] {
+  :is(#modal, dialog)[data-slot='dialog'][open]:where(
+      :not([data-presentation='lightbox']):not([data-presentation='fullscreen']):not(
+          [data-presentation='command']
+        )
+    ) {
     position: fixed;
     inset: auto 0 0;
     margin: 0 auto;
@@ -12812,7 +12839,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 }
 @media (min-width: 721px) and (max-width: 1120px) and (orientation: landscape),
   (min-width: 901px) and (pointer: coarse) {
-  :is(#modal, dialog)[data-slot='dialog'][open]:not(.w-diagram-modal):not(:has(.diagram-layout)) {
+  :is(#modal, dialog)[data-slot='dialog'][open]:where(
+      :not(.w-diagram-modal):not(:has(.diagram-layout)):not([data-presentation='lightbox']):not(
+          [data-presentation='fullscreen']
+        ):not([data-presentation='command'])
+    ) {
     inset: 0 0 0 auto;
     margin: 0;
     width: min(600px, 83vw) !important;
@@ -12868,12 +12899,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 }
 `;
 
-  // client/ui/controls.js
+  // client/ui/primitives.js
   var Button = (content, attrs = "", variant = "neutral") => `<button type="button" data-slot="button" data-variant="${variant}" ${attrs}>${content}</button>`;
   function Dialog(el, presentation = "auto") {
     el.dataset.slot = "dialog";
     el.dataset.presentation = presentation;
-    if (!el.querySelector(":scope > .ui-sheet-handle")) {
+    if (!["lightbox", "fullscreen", "command"].includes(presentation) && !el.querySelector(":scope > .ui-sheet-handle")) {
       const handle = document.createElement("div");
       handle.className = "ui-sheet-handle";
       handle.setAttribute("aria-hidden", "true");
@@ -12912,7 +12943,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     }
     function toast2(text, action2) {
       close();
-      const modal2 = home.getRootNode().querySelector("dialog.mm-focus[open],dialog[data-slot=dialog][open]");
+      const modal2 = home.getRootNode().querySelector(
+        "dialog.mm-focus[open],dialog[data-slot=dialog][data-presentation=lightbox][open],dialog[data-slot=dialog][open]"
+      );
       if (modal2) (modal2.querySelector("dialog.mm-focus[open]") || modal2).append(host);
       const label2 = document.createElement("span");
       label2.textContent = text;
@@ -12920,6 +12953,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       if (action2?.run) {
         const button = document.createElement("button");
         button.type = "button";
+        button.dataset.slot = "button";
+        button.dataset.variant = "neutral";
         button.textContent = action2.label;
         button.onclick = async (e) => {
           e.stopPropagation();
@@ -12942,6 +12977,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     toast2.close = close;
     return toast2;
   }
+
+  // client/ui/controls.js
   function installUI(root) {
     const style = document.createElement("style");
     style.textContent = controls_default;
@@ -13117,7 +13154,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     const options = Object.entries(regions).map(
       ([key, r]) => `<option value="${key}" ${key === doc.locale ? "selected" : ""}>${r.label}</option>`
     ).join("");
-    return `<label class="region-picker" title="${label2}">${icon("Globe", 16)}<select id="${id2}" aria-label="${label2}">${options}</select>${icon("ChevronDown", 13)}</label>`;
+    return `<label class="region-picker" title="${label2}">${icon("Globe", 16)}<select data-slot="select" data-variant="bare" id="${id2}" aria-label="${label2}">${options}</select>${icon("ChevronDown", 13)}</label>`;
   }
   function toggleInterface() {
     if (yamlPending) parseDraft();
@@ -13409,7 +13446,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     $("form").innerHTML = `<div class="h"><div class="flex">${ib("nav", "PanelLeft", tr("打开简历模块"), "", 19, "only-narrow")}<h2>${tr("配置编辑器")}</h2></div>${btn("configGuide", tr("配置指南"), "BookOpen", "link", "", 16)}</div>
  <div class="codebar">${btn("openYaml", tr("导入 YAML"), "FileUp", "btn sm", "", 15)}${btn("saveYaml", tr("下载配置"), "FileDown", "btn sm", "", 15)}<div class="grow"></div>${ib("format", "ListRestart", tr("整理格式"))}${ib("restore", "RotateCcw", tr("恢复上一次有效配置"))}</div>
  <div class="codebox"><div class="gutter"><pre id="lineGutter"></pre></div><div class="codeinner"><pre id="codeColor" aria-hidden="true"></pre><textarea wrap="soft" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="codeText" aria-label="${tr("YAML 简历配置")}"></textarea></div></div>
- <button id="yamlStatus" data-act="problem"></button>`;
+ <button data-slot="button" data-variant="neutral" id="yamlStatus" data-act="problem"></button>`;
     $("codeText").value = yamlSource;
     $("codeText").scrollTop = top;
     $("codeText").onscroll = codeScroll;
@@ -13630,7 +13667,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     const options = Object.keys(scenarios).map(
       (key) => '<option value="' + key + '"' + (selected === key ? " selected" : "") + ">" + esc(scenarioText(key, isEN()).title) + "</option>"
     ).join("");
-    return '<select id="' + id2 + '" aria-label="' + name + '"><option value="">' + (isEN() ? "Standard application" : "常规求职") + "</option>" + options + "</select>";
+    return '<select data-slot="select"' + (id2 === "scenario" ? ' data-variant="bare"' : "") + ' id="' + id2 + '" aria-label="' + name + '"><option value="">' + (isEN() ? "Standard application" : "常规求职") + "</option>" + options + "</select>";
   }
   function bestRole() {
     const matches = roleCatalog.filter((r) => r.track === doc.track || r.track === tracks[doc.track][0]);
@@ -13644,7 +13681,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     const allLabel = isEN() ? "All categories" : "全部类别";
     const display = isEN() ? presets(englishRegion).roles : catalog;
     const options = display.map(
-      (r) => '<button class="role-option" data-role="' + r.id + '"><b>' + esc(r.name) + "</b><span>" + esc(r.stack) + "</span></button>"
+      (r) => '<button data-slot="button" data-variant="neutral" class="role-option" data-role="' + r.id + '"><b>' + esc(r.name) + "</b><span>" + esc(r.stack) + "</span></button>"
     ).join("");
     dialog(
       tr("岗位模板与填写指南"),
@@ -13912,8 +13949,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     dialog(
       t("自定义简历样式", "Theme designer"),
       `<div class="theme-studio"><div>
- <label>${t("社区样式", "Presets")}<select id="communityTheme"><option value="">${t("当前样式", "Current style")}</option>${themes.map(({ name }, i) => `<option value="${i}">${esc(name)}</option>`).join("")}</select></label>
- <label>${t("基础版式", "Base layout")}<select id="themeLayout">${templates.map(([key, name]) => `<option value="${key}">${isEN() ? templateNames[key][0] : name}</option>`).join("")}</select></label>
+ <label>${t("社区样式", "Presets")}<select data-slot="select" id="communityTheme"><option value="">${t("当前样式", "Current style")}</option>${themes.map(({ name }, i) => `<option value="${i}">${esc(name)}</option>`).join("")}</select></label>
+ <label>${t("基础版式", "Base layout")}<select data-slot="select" id="themeLayout">${templates.map(([key, name]) => `<option value="${key}">${isEN() ? templateNames[key][0] : name}</option>`).join("")}</select></label>
  <div class="tokens">${fields2}</div>
  <p class="note">${t("样式文件只包含排版参数，可以分享给他人。", "Theme files contain only presentation settings.")}</p>
  <input type="file" id="themeUpload" accept=".json" hidden>
@@ -14441,15 +14478,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
      <p>${driver.temporary ? t("当前仅临时编辑。关闭或刷新前请先导出。", "Temporary session. Export before reloading or closing.") : t("完整备份包含私密内容和归档，请保存在可信位置。", "Full backups include private and archived content. Store them safely.")}</p>
      <section><strong>${t("导出全部资料", "Export your library")}</strong>
      ${secure ? `<label><input type="checkbox" id="vaultLock">${t("用密码加密备份", "Password-protect backup")}</label><div hidden id="vaultPasswords">
-     <input type="password" autocomplete="new-password" id="vaultPass" placeholder="${t("至少 10 个字符", "At least 10 characters")}">
-     <input type="password" autocomplete="new-password" id="vaultAgain" placeholder="${t("再次输入密码", "Confirm password")}">
+     <input data-slot="input" type="password" autocomplete="new-password" id="vaultPass" placeholder="${t("至少 10 个字符", "At least 10 characters")}">
+     <input data-slot="input" type="password" autocomplete="new-password" id="vaultAgain" placeholder="${t("再次输入密码", "Confirm password")}">
      <p>${t("忘记密码将无法恢复。", "Lost passwords cannot be recovered.")}</p></div>` : `<p>${t("请使用 HTTPS 或本机应用加密备份。", "Use HTTPS or the app for encrypted backups.")}</p>`}
-     <button class="primary" id="vaultExport">${icon("FileDown", 16)}<span id="vaultExportText">${t("下载明文备份", "Download unencrypted backup")}</span></button></section>
+     <button data-slot="button" data-variant="primary" class="primary" id="vaultExport">${icon("FileDown", 16)}<span id="vaultExportText">${t("下载明文备份", "Download unencrypted backup")}</span></button></section>
      <section><strong>${t("验证或恢复", "Verify or restore")}</strong>
      <input id="vaultFile" type="file" accept=".json,application/json" aria-label="${t("选择完整备份", "Select full backup")}">
-     <input id="vaultKey" type="password" autocomplete="off" placeholder="${t("仅加密文件需要密码", "Password for encrypted files only")}">
-     <div class="vault-actions"><button class="btn" id="vaultPreview">${t("校验并预览", "Verify and preview")}</button>
-     <button class="link" id="vaultPrevious">${t("查看恢复点", "Recovery point")}</button></div>
+     <input data-slot="input" id="vaultKey" type="password" autocomplete="off" placeholder="${t("仅加密文件需要密码", "Password for encrypted files only")}">
+     <div class="vault-actions"><button data-slot="button" data-variant="outline" class="btn" id="vaultPreview">${t("校验并预览", "Verify and preview")}</button>
+     <button data-slot="button" data-variant="neutral" class="link" id="vaultPrevious">${t("查看恢复点", "Recovery point")}</button></div>
      </section>${driver.privacyNotice?.() || ""}<p role="status" id="vaultStatus"></p>
     </div>`,
           btn("close", t("完成", "Done")),
@@ -14527,8 +14564,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
        <p>${t("当前简历", "Current resume")} · ${esc(before.rows.find((r) => r.id === before.current).doc.file)} → ${esc(incoming.rows.find((r) => r.id === incoming.current).doc.file)}</p>
        ${incoming.journal ? `<label><input id="keepAccess" type="checkbox">${t("保留原有授权（默认将记录设为私密）", "Keep original permissions (otherwise reset to private)")}</label>` : ""}
        <label><input type="checkbox" id="vaultConfirm">${t("我已核对，确认替换", "I reviewed the backup and agree to replace")}</label>
-       <div class="vault-actions"><button id="vaultReturn" class="btn">${t("返回", "Back")}</button>
-       <button id="vaultApply" class="primary">${t("恢复资料", "Restore library")}</button></div>
+       <div class="vault-actions"><button data-slot="button" data-variant="outline" id="vaultReturn" class="btn">${t("返回", "Back")}</button>
+       <button data-slot="button" data-variant="primary" id="vaultApply" class="primary">${t("恢复资料", "Restore library")}</button></div>
        <p role="status" id="vaultStatus"></p></div>`,
           "",
           510
@@ -14845,7 +14882,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   }
   function sidebar() {
     $("sidebar").innerHTML = `<div class="track-title">${tr("求职方向")}${btn("roles", tr("岗位模板") + icon("ChevronRight", 13), "", "link roles-trigger")}</div>
- <label class="track">${icon("BriefcaseBusiness", 18)}<select id="direction" aria-label="${tr("求职方向")}">${trackOptions()}</select>${icon("ChevronDown", 15)}</label>
+ <label class="track">${icon("BriefcaseBusiness", 18)}<select data-slot="select" data-variant="bare" id="direction" aria-label="${tr("求职方向")}">${trackOptions()}</select>${icon("ChevronDown", 15)}</label>
  <label class="track scenario-track">${icon("PanelsTopLeft", 17)}${scenarioSelect("scenario", doc.scenario)}${icon("ChevronDown", 15)}</label>
  ${storageDriver.workspaceButton?.() || ""}
  <div class="subhead">${tr("简历模块")} ${ib("manage", "Settings2", tr("管理模块"), "", 17)}</div>
@@ -14856,7 +14893,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   function field(path, label2, placeholder = "", o = {}) {
     const value = path.split(".").reduce((a, k) => a[k], doc);
     const attrs = `aria-required="${!!o.req}" autocomplete="off" spellcheck="false" data-field="${path}" placeholder="${esc(placeholder)}" maxlength="${o.max || (o.rows ? 6e3 : 160)}"`;
-    const inp = o.rows ? `<textarea ${attrs} rows="${o.rows}">${esc(value)}</textarea>` : `<span class="control">${o.ic ? icon(o.ic, 16) : ""}<input ${attrs} type="${o.type || "text"}" value="${esc(value)}" ${o.list ? 'list="' + o.list + '"' : ""}></span>`;
+    const inp = o.rows ? `<textarea ${attrs} rows="${o.rows}">${esc(value)}</textarea>` : `<span class="control">${o.ic ? icon(o.ic, 16) : ""}<input data-slot="input" ${attrs} type="${o.type || "text"}" value="${esc(value)}" ${o.list ? 'list="' + o.list + '"' : ""}></span>`;
     return `<label class="field ${o.full ? "full" : ""} ${o.cls || ""}"><span class="fieldtitle"><span>${esc(label2)}<i aria-hidden="true" class="field-flag ${o.req ? "needed" : ""}" title="${o.req ? isEN() ? "Required" : "必填" : isEN() ? "Optional" : "选填"}">${o.req ? "*" : "○"}</i></span>${o.counter ? '<small id="counter">' + value.length + " / " + o.max + "</small>" : o.help ? "<small>" + o.help + "</small>" : ""}</span>${inp}${o.note ? '<span class="note">' + esc(o.note) + "</span>" : ""}</label>`;
   }
   function tip(k) {
@@ -14880,7 +14917,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     return `<div id="exampleHint" hidden><span>${isEN() ? "Replace the sample details" : "请替换示例资料"}</span>${btn("new", isEN() ? "Start blank" : "沿用版式新建空白简历", "Plus", "link", "", 15)}</div>
   <div class="intro ${local ? "no-picture" : ""}">
  <div class="intro-fields">${item("name")}${item("title")}</div>
- ${local ? "" : `<button class="portrait ${b.photo ? "filled" : ""}" data-act="photo" aria-label="${tr("设置照片")}">${b.photo ? `<img src="${b.photo}" alt="${tr("简历照片")}"><span class="camera">${icon("Camera", 16)}</span>` : icon("Camera", 23) + tr("上传照片")}</button>`}</div>
+ ${local ? "" : `<button data-slot="button" data-variant="neutral" class="portrait ${b.photo ? "filled" : ""}" data-act="photo" aria-label="${tr("设置照片")}">${b.photo ? `<img src="${b.photo}" alt="${tr("简历照片")}"><span class="camera">${icon("Camera", 16)}</span>` : icon("Camera", 23) + tr("上传照片")}</button>`}</div>
  <div class="grid base-grid">${item("phone")}${item("email")}${item("city", local)}${local ? "" : item("years")}${!professions[doc.track] || b.github ? item("github", true) : ""}${item("site", true)}${extra || b.extra ? item("extra", true) : ""}</div>
  <datalist id="years">${[tr("应届生"), tr("在校生"), tr("1 年以内"), ...Array.from({ length: 12 }, (_, i) => i + 1 + " " + tr("年")), tr("12 年以上")].map((s) => "<option>" + s + "</option>").join("")}</datalist>
  ${extra || b.extra ? "" : btn("extra", tr("添加更多信息"), "Plus", "link more-info")}${tip("base")}`;
@@ -15142,7 +15179,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     const data = sectionGuideData(sectionKey, scenarioOverride);
     const tabKeys = ["base", ...doc.order];
     const tabsHtml = tabKeys.map(
-      (k) => `<button class="guide-tab${k === sectionKey ? " is-active" : ""}${doc.hidden.includes(k) ? " is-muted" : ""}" data-act="guideSection" data-key="${k}" aria-pressed="${k === sectionKey}">${esc(sectionName(k))}</button>`
+      (k) => `<button data-slot="button" data-variant="neutral" class="guide-tab${k === sectionKey ? " is-active" : ""}${doc.hidden.includes(k) ? " is-muted" : ""}" data-act="guideSection" data-key="${k}" aria-pressed="${k === sectionKey}">${esc(sectionName(k))}</button>`
     ).join("");
     const checkIcon = (status2) => status2 === "pass" ? icon("CircleCheck", 15) : status2 === "warn" ? icon("CircleAlert", 15) : icon("Lightbulb", 15);
     const checklistHtml = data.checklist.map(
@@ -15152,7 +15189,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       (step, idx) => `<span class="guide-step"><i>${idx + 1}</i>${esc(step)}</span>${idx < data.formula.steps.length - 1 ? '<span class="guide-arrow" aria-hidden="true">→</span>' : ""}`
     ).join("");
     const keywordsHtml = data.keywords.map(
-      (word) => `<button class="guide-chip" data-act="guideCopyKeyword" data-value="${esc(word)}" title="${esc(tr("可复制"))}">${esc(word)}</button>`
+      (word) => `<button data-slot="button" data-variant="neutral" class="guide-chip" data-act="guideCopyKeyword" data-value="${esc(word)}" title="${esc(tr("可复制"))}">${esc(word)}</button>`
     ).join("");
     const scenarioBanner = data.scenarioNote ? `<div class="guide-scenario-box"><div class="guide-scenario-head"><b>${esc(tr("场景策略 · ") + data.scenarioNote.title)}</b>${scenarioOverride !== doc.scenario ? btn("guideApplyScenario", tr("应用为当前简历场景"), "Check", "link guide-apply-btn", "", 14) : ""}</div><p>${esc(data.scenarioNote.sectionTip)}</p></div>` : scenarioOverride !== doc.scenario ? `<div class="guide-scenario-box is-plain"><div class="guide-scenario-head"><b>${esc(isEN() ? "Previewing: Standard application" : "正在预览：常规求职")}</b>${btn("guideApplyScenario", tr("应用为当前简历场景"), "Check", "link guide-apply-btn", "", 14)}</div></div>` : "";
     const skeletonHtml = data.formula.template ? `<pre class="guide-skeleton">${esc(data.formula.template)}</pre><div class="guide-skeleton-actions">${btn("guideCopySkeleton", tr("复制骨架"), "Copy", "btn sm", "", 14)}${btn("guideInsertSkeleton", tr("填入当前草稿"), "Plus", "btn sm", "", 14)}${btn("guideCopyPrompt", tr("复制 AI 润色提示词"), "Sparkles", "link sm", "", 14)}</div>` : `<div class="guide-skeleton-actions">${btn("guideCopyPrompt", tr("复制 AI 润色提示词"), "Sparkles", "link sm", "", 14)}</div>`;
@@ -15225,7 +15262,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     dialog(
       tr("简历检查"),
       `<p class="guide">${tr("根据")}${track()[0]}${tr("方向检查完整性与格式。请在投递前自行核实经历和数据。")}</p>` + (issues.length ? issues.map(
-        ({ title, message }, i) => `<button class="issue" data-act="locate" data-index="${i}">${icon("CircleAlert", 17)}<span><b>${esc(title)}</b>${esc(message)}</span>${icon("ChevronRight", 17)}</button>`
+        ({ title, message }, i) => `<button data-slot="button" data-variant="neutral" class="issue" data-act="locate" data-index="${i}">${icon("CircleAlert", 17)}<span><b>${esc(title)}</b>${esc(message)}</span>${icon("ChevronRight", 17)}</button>`
       ).join("") : '<div class="example">' + tr("基础检查已通过。请再确认联系方式、公开链接和项目数据，然后导出。") + "</div>"),
       btn("close", tr("继续编辑")) + btn("download", tr("导出 PDF"), "Download", "primary"),
       510
@@ -15260,7 +15297,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
         if (isEN()) [label2, desc] = templateNames[tpl];
         const chosen = tpl === doc.style.tpl;
         const model = { ...sample, style: { ...baseStyles(), tpl, color } };
-        return `<button class="tpl ${chosen ? "selected" : ""}" data-act="pick" data-key="${tpl}"><div class="tplcrop">${pageSvg(docLayout(model)[0], false, model)}</div>${chosen ? '<div class="chosen">' + icon("Check", 14) + "</div>" : ""}<b>${label2}</b><span>${desc}</span></button>`;
+        return `<button data-slot="button" data-variant="neutral" class="tpl ${chosen ? "selected" : ""}" data-act="pick" data-key="${tpl}"><div class="tplcrop">${pageSvg(docLayout(model)[0], false, model)}</div>${chosen ? '<div class="chosen">' + icon("Check", 14) + "</div>" : ""}<b>${label2}</b><span>${desc}</span></button>`;
       }).join("") + "</div>",
       themeButton(),
       860
@@ -15306,7 +15343,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
         dialog(
           tr("导出前检查"),
           `<p class="guide">${tr("发现以下待完善项，确认后仍可继续导出：")}</p>` + issues.slice(0, 6).map(
-            ({ title, message }, i) => `<button class="issue" data-act="locate" data-index="${i}">${icon("CircleAlert", 17)}<span><b>${esc(title)}</b>${esc(message)}</span>${icon("ChevronRight", 17)}</button>`
+            ({ title, message }, i) => `<button data-slot="button" data-variant="neutral" class="issue" data-act="locate" data-index="${i}">${icon("CircleAlert", 17)}<span><b>${esc(title)}</b>${esc(message)}</span>${icon("ChevronRight", 17)}</button>`
           ).join("") + (issues.length > 6 ? `<p class="note">${tr("更多项可在「简历检查」中查看。")}</p>` : ""),
           btn("close", tr("返回修改")) + btn("download", tr("仍然导出"), "Download", "primary"),
           510
@@ -15469,7 +15506,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       case "rename":
         ask(
           tr("重命名简历"),
-          '<input id="newName" aria-label="' + tr("简历名称") + '" maxlength="48" value="' + esc(doc.file) + '">',
+          '<input data-slot="input" id="newName" aria-label="' + tr("简历名称") + '" maxlength="48" value="' + esc(doc.file) + '">',
           tr("保存"),
           () => {
             const file = clean($("newName").value);
@@ -15763,7 +15800,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
         const opts = trackOptions();
         ask(
           tr("新建空白简历"),
-          '<p class="guide">' + tr("新简历沿用当前模板样式，已有简历会保留在简历库。") + "</p>" + btn("roles", tr("从岗位模板新建"), "PanelsTopLeft", "link") + '<br><br><label class="field"><span class="fieldtitle">' + tr("求职方向") + '</span><div class="drop"><select id="newTrack">' + opts + "</select>" + icon("ChevronDown", 15) + '</div></label><br><label class="field"><span class="fieldtitle">' + (isEN() ? "Job search scenario" : "求职场景") + '</span><div class="drop">' + scenarioSelect("newScenario", doc.scenario) + icon("ChevronDown", 15) + "</div></label><br>" + btn("backup", tr("备份当前简历"), "FileDown", "link"),
+          '<p class="guide">' + tr("新简历沿用当前模板样式，已有简历会保留在简历库。") + "</p>" + btn("roles", tr("从岗位模板新建"), "PanelsTopLeft", "link") + '<br><br><label class="field"><span class="fieldtitle">' + tr("求职方向") + '</span><div class="drop"><select data-slot="select" id="newTrack">' + opts + "</select>" + icon("ChevronDown", 15) + '</div></label><br><label class="field"><span class="fieldtitle">' + (isEN() ? "Job search scenario" : "求职场景") + '</span><div class="drop">' + scenarioSelect("newScenario", doc.scenario) + icon("ChevronDown", 15) + "</div></label><br>" + btn("backup", tr("备份当前简历"), "FileDown", "link"),
           tr("新建空白简历"),
           () => {
             const d = scenarioTemplate(
