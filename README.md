@@ -1,36 +1,38 @@
-# Resume Studio · 简历工坊
+# Resume Studio
 
-在浏览器里写简历、调整排版、导出 PDF。无需注册，简历内容和照片都在本机处理。
+English | [简体中文](README.zh-CN.md)
 
-[在线使用](https://coolgiserz.github.io/resume-studio/) · [下载单文件版](https://github.com/Coolgiserz/resume-studio/raw/refs/heads/main/index.html)
+Write resumes, tune layouts, and export PDFs directly in your browser. No account required—your content and photo stay on your device.
 
-## 从一份简历开始
+[Open Online](https://coolgiserz.github.io/resume-studio/) · [Download Single-File Edition](https://github.com/Coolgiserz/resume-studio/raw/refs/heads/main/index.html)
 
-1. 选择保存方式，从空白简历开始，或在「岗位模板」中按类别、岗位或技能查找。内置 12 类、40 个岗位的示例与填写指南。还可选择应届求职、跨行转型、管理岗晋升、自由职业或重返职场，按场景调整新简历的模块顺序和填写提示。
-2. 填写工作和项目经历，从 9 种版式中选择一种，调整栏目顺序，实时查看排版。熟悉 YAML 的用户也可以直接编辑配置。
-3. 选择投递地区，检查纸张大小、栏目标题和分页，再导出 PDF。
+## Start a Resume
 
-例如，用中文界面准备一份投往美国的英文简历时，可以把投递地区设为美国。纸张会切换为 Letter，栏目标题会使用英文，已经写好的经历会保留原文。
+1. Choose a storage mode and start from a blank resume, or search **Role Templates** by category, role, or skill. Includes 40 role examples and writing guides across 12 industry families, plus 5 career scenarios (new graduate, career switch, management track, freelance, and return to work) that tailor section order and tips.
+2. Fill in your work and project experience, pick from 9 layouts, reorder sections, and preview pagination in real time. Power users can also edit the YAML configuration directly.
+3. Select a target region, review paper size, section headings, and page breaks, then export to PDF.
 
-## 怎么保存
+For example, when preparing an English resume for the US from the Chinese UI, set the target region to **United States**: paper size switches to Letter and section headings switch to English, while your written experience keeps its original text.
 
-| 使用场景                 | 保存方式       | 注意事项                                                       |
-| ------------------------ | -------------- | -------------------------------------------------------------- |
-| 个人电脑，准备分几次写完 | 保存在此浏览器 | 下次用同一浏览器打开原网址即可继续。清除站点数据可能丢失草稿。 |
-| 临时使用或共用电脑       | 仅本次编辑     | 刷新或关闭页面前，请先导出或备份。                             |
+## How Data Is Saved
 
-**投递用 PDF，继续编辑用 JSON。** 点击「备份当前」可以下载包含当前简历内容、照片和版式的 JSON 文件。换设备或浏览器时，导入备份即可继续编辑。
+| Scenario                             | Storage Mode         | Notes                                                                                          |
+| ------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------- |
+| Personal computer, editing over time | Save in this browser | Reopen the same URL in the same browser to continue. Clearing site data may erase your drafts. |
+| Shared computer or one-off editing   | This session only    | Drafts live only in memory. Export a PDF or download a backup before refreshing or closing.    |
 
-## 离线使用与自行部署
+**Use PDF for applications, and JSON for continuing later.** Click **Back up** to download a JSON file containing your resume content, photo, and layout settings. Import it on another device or browser to pick up where you left off.
 
-下载 `index.html`，用浏览器打开即可离线使用。编辑器、模板、字体和 PDF 导出工具都包含在这一个文件里。自行部署时，将它放到静态网站目录即可，无需应用服务器或数据库。
+## Offline Use & Self-Hosting
 
-## 隐私提醒
+Download `index.html` and open it directly in any modern browser to work completely offline. The editor, templates, fonts, and PDF exporter are all bundled inside that single file. To self-host, place `index.html` on any static web server—no backend or database required.
 
-编辑器不会上传你的简历。浏览器草稿和 JSON 备份没有额外加密，请妥善保管。在线使用时，托管服务可能记录访问日志。同一域名下的其他网页可能访问浏览器草稿，建议自行部署时使用独立子域名。
+## Privacy Notice
 
-请勿把个人简历、照片或备份文件上传到公开仓库。在 Issue 中反馈问题时，请先隐去个人信息。
+The editor never uploads your resume. Browser drafts and downloaded JSON backups are not separately encrypted, so store them carefully. When used online, the static hosting provider may record standard access logs. Because pages under the same origin share browser storage, use a dedicated subdomain if you self-host.
 
-## 许可
+Do not upload personal resumes, photos, or backup files to public repositories. Redact personal information before reporting an issue.
 
-本仓库提供可直接使用的静态发行版。原创代码和模板采用 [MIT 许可证](LICENSE)，字体和第三方组件的许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+## License
+
+This repository distributes the ready-to-use static release. Original code and templates are licensed under the [MIT License](LICENSE); font and third-party notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

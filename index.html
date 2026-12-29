@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-YsSxdHh2lfJaQpHozsC+MHRPBKq0HF8NF1QY6Zir+8M='; font-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-QgQD96WZ40WS1cuexaKC/x8RTKroGKAY7ykL+EcoPgU='; font-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="icon" href="data:,">
 <title>简历工坊 · 在线简历编辑器</title>
@@ -3120,6 +3120,28 @@ i.field-flag.needed,
     height: auto;
     min-height: 0;
     flex: 1;
+  }
+}
+#actions .repo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    background 130ms ease,
+    color 130ms ease;
+}
+#actions .repo-link:hover,
+#actions .repo-link:focus-visible {
+  color: #15203a;
+}
+#bubble .repo-menu-link {
+  text-decoration: none;
+}
+@media (max-width: 374px) {
+  #actions .repo-link {
+    display: none;
   }
 }
 #privacyBar {
@@ -11477,6 +11499,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     简历库: "Library",
     新建简历: "New",
     更多操作: "More options",
+    "GitHub 项目仓库": "GitHub repository",
     预览简历: "Preview",
     "生成中…": "Exporting…",
     "导出 PDF": "Export PDF",
@@ -14128,6 +14151,7 @@ html[data-theme='dark'],
       )
     );
   }
+  var REPO_URL = "https://github.com/Coolgiserz/resume-studio";
   var browserLibrary = createBrowserLibrary(
     "resume-studio:browser:1:" + new URL(".", location.href).pathname,
     { sample, newID: randomId }
@@ -14235,6 +14259,14 @@ html[data-theme='dark'],
     },
     libraryNote: () => browserLibrary.persistent ? tr("仅存此浏览器，清除站点数据后无法恢复。") : tr("简历库仅本次有效，刷新或关闭前请下载备份。"),
     request: browserLibrary.request,
+    repoLink() {
+      const label2 = tr("GitHub 项目仓库");
+      return '<a class="iconbtn repo-link" href="' + REPO_URL + '" target="_blank" rel="noopener noreferrer" data-tip="' + esc(label2) + '" title="' + esc(label2) + '" aria-label="' + esc(label2) + '">' + icon("Github", 18) + "</a>";
+    },
+    repoMenuItem() {
+      const label2 = tr("GitHub 项目仓库");
+      return '<a class="popover-row repo-menu-link" href="' + REPO_URL + '" target="_blank" rel="noopener noreferrer">' + icon("Github", 16) + esc(label2) + "</a>";
+    },
     warnOnLeave: () => browserLibrary.dirty,
     languageChanged: privacyBar,
     afterOpen() {
@@ -14797,7 +14829,7 @@ html[data-theme='dark'],
       tabSlot.innerHTML = storageDriver.shellTabs();
     }
     $("actions").innerHTML = `<div class="history">${ib("undo", "Undo2", tr("撤销"), history.length ? "" : "disabled", 18)}${ib("redo", "Redo2", tr("重做"), future.length ? "" : "disabled", 18)}</div>
- <span class="sep"></span>${storageDriver.pullButton?.() || ""}${btn("library", tr("简历库"), "FolderKanban", "btn desktop")}${btn("new", tr("新建简历"), "Plus", "btn desktop wide-new")}${ib("menu", "Ellipsis", tr("更多操作"), 'aria-haspopup="menu" aria-expanded="false"', 21)}
+ <span class="sep"></span>${storageDriver.pullButton?.() || ""}${btn("library", tr("简历库"), "FolderKanban", "btn desktop")}${btn("new", tr("新建简历"), "Plus", "btn desktop wide-new")}${storageDriver.repoLink?.() || ""}${ib("menu", "Ellipsis", tr("更多操作"), 'aria-haspopup="menu" aria-expanded="false"', 21)}
  ${ib("expand", "Eye", tr("预览简历"), "", 19, "mobile preview-trigger")}
  ${btn("download", busy ? tr("生成中…") : tr("导出 PDF"), "Download", "primary", busy ? "disabled" : "", 17)}`;
     status();
@@ -15630,7 +15662,7 @@ html[data-theme='dark'],
             rowBtn("backup", tr("备份当前简历"), "FileDown") + rowBtn("import", tr("导入备份"), "FileUp") + rowBtn("jsonResume", themeText("导出 JSON Resume", "Export JSON Resume"), "FileDown")
           ) + group(
             isEN() ? "System" : "系统",
-            (storageDriver.normalize ? rowBtn("manageData", isEN() ? "Data management" : "数据管理", "FolderKanban") : "") + (storageDriver.hasPreferences ? rowBtn("preferences", isEN() ? "Preferences" : "偏好设置", "Settings2") : rowBtn("language", isEN() ? "仅界面切换为中文" : "English UI only", "Globe")) + rowBtn("help", tr("使用说明"), "CircleHelp")
+            (storageDriver.normalize ? rowBtn("manageData", isEN() ? "Data management" : "数据管理", "FolderKanban") : "") + (storageDriver.hasPreferences ? rowBtn("preferences", isEN() ? "Preferences" : "偏好设置", "Settings2") : rowBtn("language", isEN() ? "仅界面切换为中文" : "English UI only", "Globe")) + rowBtn("help", tr("使用说明"), "CircleHelp") + (storageDriver.repoMenuItem?.() || "")
           )
         );
         break;
@@ -15932,7 +15964,7 @@ html[data-theme='dark'],
       action(el);
       return;
     }
-    if (!bubble.contains(e.target)) closeBubble();
+    if (!bubble.contains(e.target) || e.target.closest("a.popover-row")) closeBubble();
     if (e.target === modal) {
       const r = modal.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
