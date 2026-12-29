@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-CvJsAmvQmfhs0Ptsi9U/woW2V/AIFzYfFwW/jYpYBc8='; font-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'sha256-BTcDimNHbHn0N3GG83EIyiDaUFFXV26K1ElZ3BF2qdQ=' 'sha256-YsSxdHh2lfJaQpHozsC+MHRPBKq0HF8NF1QY6Zir+8M='; font-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="icon" href="data:,">
 <title>简历工坊 · 在线简历编辑器</title>
@@ -12847,10 +12847,15 @@ html[data-theme='dark'],
     0 24px 64px rgba(10, 20, 42, 0.22),
     0 2px 8px rgba(10, 20, 42, 0.08);
 }
-:is(#modal, dialog)[data-slot='dialog'][open]:where(:not([data-presentation='fullscreen'])) {
+:is(#modal, dialog)[data-slot='dialog'][open] {
   animation: tm-dialog-in 165ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-:is(#modal, dialog)[data-slot='dialog'][open]:where([data-presentation='fullscreen']) {
+/* Edge-aligned surfaces must stay flush with the viewport throughout entry. */
+:is(#modal, dialog)[data-slot='dialog'][open]:where(
+    [data-presentation='fullscreen'],
+    [data-presentation='writer'],
+    .wb-sheet
+  ) {
   animation: tm-dialog-fade 140ms ease-out;
 }
 @keyframes tm-dialog-in {
@@ -12871,15 +12876,6 @@ html[data-theme='dark'],
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :is(#modal, dialog)[data-slot='dialog'][open],
-  :is(#toast, #feedback)[data-slot='toast'].show {
-    animation: none;
-  }
-  :where(#modal, [id], body, :host) [data-slot='button']:enabled:active {
-    transform: none;
-  }
-}
 @media (pointer: coarse) {
   :root,
   :host {
@@ -12892,6 +12888,7 @@ html[data-theme='dark'],
           [data-presentation='command']
         )
     ) {
+    animation-name: tm-dialog-fade;
     position: fixed;
     inset: auto 0 0;
     margin: 0 auto;
@@ -12922,6 +12919,7 @@ html[data-theme='dark'],
           [data-presentation='fullscreen']
         ):not([data-presentation='command'])
     ) {
+    animation-name: tm-dialog-fade;
     inset: 0 0 0 auto;
     margin: 0;
     width: min(600px, 83vw) !important;
@@ -12962,6 +12960,9 @@ html[data-theme='dark'],
   display: none !important;
 }
 @media (max-width: 720px) {
+  :is(#modal, dialog)[data-slot='dialog'][open]:where(.tm-cmdk[data-combo]) {
+    animation-name: tm-dialog-fade;
+  }
   dialog.tm-cmdk[data-combo][open] {
     inset: auto 0 0;
     margin: 0;
@@ -12973,6 +12974,15 @@ html[data-theme='dark'],
   }
   dialog[data-combo] [data-slot='command-item'] {
     min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#modal, dialog)[data-slot='dialog'][open],
+  :is(#toast, #feedback)[data-slot='toast'].show {
+    animation: none;
+  }
+  :where(#modal, [id], body, :host) [data-slot='button']:enabled:active {
+    transform: none;
   }
 }
 `;
